@@ -1,3 +1,5 @@
+> **[Arquivado]** Este plugin mudou para o monorepo **[marcelinosandroni/opencode-plugins](https://github.com/marcelinosandroni/opencode-plugins)** (pacote `packages/phone-notify`). Instale de lá: `opencode plugin add "github:marcelinosandroni/opencode-plugins#main::path:packages/phone-notify"`.
+
 # opencode-phone-notify
 
 Plugin do **OpenCode V2** que envia notificações push para o seu telefone pelo aplicativo OpenCode para iOS.
