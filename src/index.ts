@@ -261,12 +261,12 @@ export default Plugin.define({
     }
 
     /** The most recently seen phone on this server — the target of a summary push. */
-    const latestPhone = async (): Promise<{ url: string; owner?: string } | undefined> => {
+    const latestPhone = async (): Promise<{ url: string; sessionID?: string } | undefined> => {
       const record = await get<PhoneRecord>("latest-phone")
       if (!record) return undefined
       const url = accept(record.url)
       if (!url || Date.now() - (record.savedAt ?? 0) > options.phoneTtlMs) return undefined
-      return { url, owner: record.owner }
+      return { url, sessionID: record.owner }
     }
 
     /** The relay answered 410 (the token is gone): forget the entries that hold that URL. */
@@ -453,7 +453,7 @@ export default Plugin.define({
         let sent = 0
         let encrypted = false
         for (const target of targets) {
-          if (!target.sessionID) continue
+          if (!target.url || !target.sessionID) continue
           const payload = buildPayload({ title, body, sessionID: target.sessionID, status: "succeeded" })
           const result = await push(target.url, payload)
           if (result.sent) sent += 1
